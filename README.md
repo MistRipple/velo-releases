@@ -11,7 +11,7 @@
 - **打开即连贯翻图**：自然排序扫描同目录，后台多线程预解码相邻图片，切图零白闪。
 - **原生色彩与硬件解码**：直连 macOS `ImageIO`（HEIC / RAW / P3 / GIF 动图 / WebP / PNG / JPG）与 `AVFoundation`（`.mp4` / `.mov` / `.m4v` 切到默认暂停首帧，手动播放，播放中左右键快进/快退 5 秒）。
 - **多窗对比与程序坞切换**：默认双击新文件错位开新窗（同文件自动前置去重），支持菜单栏切换单窗口模式；右键程序坞 Velo 图标或顶部「窗口」菜单即可切换已打开文件。
-- **极致轻量化与原生自动更新**：仅约 816 KB 原生二进制、仅链接 8 个纯核心系统框架，零遥测、默认不后台联网；菜单栏支持 **「检查更新…」**（及可选每周检查），内置 Ed25519 签名与 SHA-256 双重校验，支持应用内一键原子升级并自动重启（自动识别 Homebrew / DMG 安装来源）。
+- **极致轻量化与原生自动更新**：零遥测、默认不后台联网；菜单栏支持 **「检查更新…」**（及可选每周检查），内置 Ed25519 签名与 SHA-256 双重校验，支持应用内一键原子升级并自动重启（自动识别 Homebrew / DMG 安装来源）。
 
 ## 界面预览
 
@@ -33,33 +33,23 @@
 
 ![Velo 极简欢迎页](screenshots/04-welcome-lightweight.jpg)
 
-## 安装方式（macOS 13+ / Apple Silicon）
+## 安装与升级
 
-### 方式一：Homebrew 安装（推荐，Homebrew 7+）
+**macOS 13 及以上 · Apple Silicon 和 Intel**
+
+[下载 Velo 0.1.8 通用安装包](https://github.com/MistRipple/velo-releases/releases/download/v0.1.8/Velo-v0.1.8-universal.dmg) · [版本说明与校验和](https://github.com/MistRipple/velo-releases/releases/tag/v0.1.8) · [查看最新版](https://github.com/MistRipple/velo-releases/releases/latest)
+
+两种芯片共用一个 Universal 2 安装包，macOS 会自动选择原生版本。打开 DMG，将 `Velo.app` 拖入「应用程序」。从旧版 arm64 安装包首次升级时，请先退出应用，再使用新版 DMG 或 Homebrew。此版本使用 MistRipple 自签名，未经 Apple 公证。macOS 可能限制首次启动。
+
+**使用 Homebrew 安装**
 
 ```bash
-# 1. 添加 Tap 并按最小权限仅信任 velo
 brew tap MistRipple/tap
 brew trust --cask mistripple/tap/velo
-
-# 2. 安装 Velo
-brew install --cask MistRipple/tap/velo
-
-# 3. 移除隔离标记（当前为免费本地签名，未购买 Apple 公证证书）
-xattr -dr com.apple.quarantine /Applications/Velo.app
+brew install --cask mistripple/tap/velo
 ```
 
-**升级：**
-```bash
-brew upgrade --cask velo && xattr -dr com.apple.quarantine /Applications/Velo.app
-```
-
-### 方式二：手动下载 DMG
-
-前往 [Releases](https://github.com/MistRipple/velo-releases/releases/latest) 下载 `Velo-v*-arm64.dmg`，拖入「应用程序」后执行一次：
-```bash
-xattr -dr com.apple.quarantine /Applications/Velo.app
-```
+升级用 `brew upgrade --cask mistripple/tap/velo`，卸载用 `brew uninstall --cask mistripple/tap/velo`。
 
 ## 常用快捷键
 
@@ -78,3 +68,23 @@ xattr -dr com.apple.quarantine /Applications/Velo.app
 ## 问题反馈与建议
 
 欢迎直接在本仓库提交 [Issue](https://github.com/MistRipple/velo-releases/issues/new/choose) 反馈 Bug 或提出体验建议！
+
+---
+
+## English
+
+Open a photo or video, browse nearby files with the arrow keys and compare images in separate windows.
+
+### Installation
+
+[Download Velo 0.1.8 for macOS](https://github.com/MistRipple/velo-releases/releases/download/v0.1.8/Velo-v0.1.8-universal.dmg) · [Release notes and checksums](https://github.com/MistRipple/velo-releases/releases/tag/v0.1.8) · [Latest release](https://github.com/MistRipple/velo-releases/releases/latest)
+
+The Universal 2 DMG runs natively on Apple Silicon and Intel Macs with macOS 13 or later. Open the disk image and drag `Velo.app` to Applications. To upgrade from the arm64-only version, quit the app and use the new DMG or Homebrew. This release is self-signed by MistRipple and has not been notarized by Apple. macOS may restrict first launch.
+
+```bash
+brew tap MistRipple/tap
+brew trust --cask mistripple/tap/velo
+brew install --cask mistripple/tap/velo
+```
+
+To upgrade, run `brew upgrade --cask mistripple/tap/velo`. To uninstall, run `brew uninstall --cask mistripple/tap/velo`.
